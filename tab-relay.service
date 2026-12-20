@@ -1,0 +1,11 @@
+[Unit]
+Description=Tab Relay for Firefox
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 %h/dev/mywork/tab-relay/relay.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

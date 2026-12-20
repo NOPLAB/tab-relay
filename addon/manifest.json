@@ -1,0 +1,9 @@
+{
+ "manifest_version":2,"name":"Tab Relay","version":"0.1.0",
+ "browser_specific_settings":{"gecko":{"id":"{5f2ade68-610a-4817-8d58-c9231f449958}","strict_min_version":"140.0","data_collection_permissions":{"required":["browsingActivity"]}}},
+ "permissions":["storage","tabs","sessions","idle","tabGroups"],
+ "optional_permissions":["https://*.ts.net/*"],
+ "incognito":"not_allowed",
+ "background":{"scripts":["policy.js","relay.js","events.js"]},
+ "browser_action":{"default_title":"Tab Relay","default_popup":"popup.html"}
+}

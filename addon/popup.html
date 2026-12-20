@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Tab Relay</title>
+<style>
+body{width:305px;margin:16px;font:13px system-ui;color:#192348;background:#f7f8fd}header{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700}small{font:12px monospace;color:#4451aa}p{line-height:1.6;overflow-wrap:anywhere}button,input,select{box-sizing:border-box;width:100%;border:1px solid #d1d7ee;background:white;color:inherit;border-radius:9px;padding:9px;font:inherit;margin:4px 0}button,summary{cursor:pointer}button:hover{border-color:#4942cb}.primary{background:#4640ba;color:white}summary{padding:8px 0}#status{padding:10px;background:#e9ecfc;border-radius:9px}#error{color:#a02541}details{margin-top:6px;border-top:1px solid #dddff0}label{display:block;margin-top:7px}
+</style><header>⇄　Tab Relay <small id="device"></small></header>
+<p id="status" role="status">接続を確認中…</p><p id="error" role="alert"></p>
+<button id="toggle"></button>
+<section id="actions" hidden>
+<button id="pull" class="primary">最新のタブを引き継ぐ</button>
+<button id="publish">この端末の共有タブを送信</button>
+<button id="pause"></button>
+<details><summary>以前のタブを復元</summary><button id="draft">未送信の控えを開く</button><button id="history">履歴を取得</button><select id="versions" hidden></select><button id="restore" hidden>選んだ時点に戻す</button></details>
+</section>
+<details id="setup"><summary>接続設定</summary>
+<label>この端末<select id="name"><option value="desktop">Desktop</option><option value="v3">Laptop</option></select></label>
+<label>Tailscale Serve の URL<input type="url" id="origin" placeholder="https://relay-server.…ts.net:8443"></label>
+<label>ペアリング鍵<input type="password" id="key" autocomplete="off"></label>
+<p>共有する通常ウィンドウのURLと並び順などを暗号化して指定先に送ります。端末専用の窓は初回送信の前に指定してね。</p>
+<button id="configure" class="primary">接続して一時停止</button></details>
+<p>受信時は元の共有ウィンドウを閉じずに最小化し、同期から外します。</p><script src="popup.js"></script></html>
